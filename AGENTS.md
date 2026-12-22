@@ -40,7 +40,7 @@ sido-agent/
 
 ```powershell
 git grep -n -I -E "(sk-|ghp_|AKIA|AIza|xox[bp]-|BEGIN [A-Z ]*PRIVATE KEY)" --all
-git grep -n -I -E "[A-Za-z]:[/\\](Projects|Users)" --all
+git grep -n -I -E "[A-Za-z]:[/\\\\]Projects|[A-Za-z]:[/\\\\]Users" --all
 ```
 
 ## 通用
