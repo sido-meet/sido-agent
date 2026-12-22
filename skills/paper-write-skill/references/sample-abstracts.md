@@ -1,12 +1,30 @@
 # Sample Abstracts (内置参考)
 
-本文件为教学材料，缺少完整出版信息与版本定位。使用前须与实际论文核对，按 `traceability-workflow.md` 建立来源记录；未核实内容不能标为论文原句。VAR-3D 是改写示例，不是已验证的出版来源。这里的摘要不能替代介绍、方法或实验章节的来源分析。
+本文件是**教学用结构范例**，不是论文全文库。每条只保留合规短摘录（节选，带省略号）+ 来源登记；**不整段搬运他人摘要**。
+
+使用前须与实际论文核对，按 `traceability-workflow.md` 建立来源记录；未核实内容不能标为论文原句。VAR-3D 是改写示例，不是已验证的出版来源。这里的摘要结构不能替代介绍、方法或实验章节的来源分析。
 
 ---
 
-## Abstract 1: SAR3D (背景→不足→方法→实验)
+## Abstract 1: SAR3D（背景→不足→方法→实验）
 
-> Autoregressive models have demonstrated remarkable success across various fields, from large language models (LLMs) to large multimodal models (LMMs) and 2D content generation, moving closer to artificial general intelligence (AGI). Despite these advances, applying autoregressive approaches to 3D object generation and understanding remains largely unexplored. This paper introduces Scale AutoRegressive 3D (SAR3D), a novel framework that leverages a multi-scale 3D vector-quantized variational autoencoder (VQVAE) to tokenize 3D objects for efficient autoregressive generation and detailed understanding. By predicting the next scale in a multi-scale latent representation instead of the next single token, SAR3D reduces generation time significantly, achieving fast 3D object generation in just 0.82 seconds on an A6000 GPU. Additionally, given the tokens enriched with hierarchical 3D-aware information, we finetune a pretrained LLM on them, enabling multimodal comprehension of 3D content. Our experiments show that SAR3D surpasses current 3D generation methods in both speed and quality and allows LLMs to interpret and caption 3D models comprehensively.
+**来源登记**
+
+| 字段 | 内容 | 核实状态 |
+|---|---|---|
+| Paper ID | SAR3D | — |
+| 标题 | SAR3D: Autoregressive 3D Object Generation and Understanding via Multi-scale 3D VQVAE | 已核对 arXiv / CVF 页面 |
+| 作者 | Yongwei Chen 等（S-Lab, Nanyang Technological University 等） | 已核对 arXiv 页面 |
+| 会议 / 年份 | CVPR 2025 | 已核对 CVF Open Access 页面 |
+| arXiv | 2411.16856（v3, 2025-03-23） | 已核对 |
+| 链接 | https://arxiv.org/abs/2411.16856 | — |
+| 许可 | arXiv 页面标注 CC BY 4.0 | 已核对（arXiv 标注） |
+| 实际读取范围 | 摘要（结构教学用） | 仅结构层面引用 |
+
+**合规短摘录**
+
+> "…applying autoregressive approaches to 3D object generation and understanding remains largely unexplored."
+> "…achieving fast 3D object generation in just 0.82 seconds on an A6000 GPU."
 
 **4-component 拆解**：
 
@@ -17,7 +35,7 @@
 | 3 | 方法 | SAR3D：multi-scale 3D VQVAE + next-scale prediction |
 | 4 | 实验 | 0.82 秒生成 + 超过 SOTA + LLM 能 caption |
 
-**句式类型标记**：
+**句式类型标记**（通用化模板，非原句）：
 
 - 导入句：`Autoregressive models have demonstrated X across Y.`
 - 过渡句：`Despite these advances, applying X to Y remains Y.`
@@ -28,9 +46,24 @@
 
 ---
 
-## Abstract 2: SLAT (结构最完整范例)
+## Abstract 2: SLAT（结构最完整范例）
 
-> We introduce a novel 3D generation method for versatile and high-quality 3D asset creation. The cornerstone is a unified Structured LATent (SLAT) representation which allows decoding to different output formats, such as Radiance Fields, 3D Gaussians, and meshes. This is achieved by integrating a sparsely-populated 3D grid with dense multiview visual features extracted from a powerful vision foundation model, comprehensively capturing both structural (geometry) and textural (appearance) information while maintaining flexibility during decoding. We employ rectified flow transformers tailored for SLAT as our 3D generation models and train models with up to 2 billion parameters on a large 3D asset dataset of 500K diverse objects. Our model generates high-quality results with text or image conditions, significantly surpassing existing methods, including recent ones at similar scales. We showcase flexible output format selection and local 3D editing capabilities which were not offered by previous models.
+**来源登记**
+
+| 字段 | 内容 | 核实状态 |
+|---|---|---|
+| Paper ID | SLAT | — |
+| 标题 | Structured 3D Latents for Scalable and Versatile 3D Generation（SLAT / TRELLIS） | 已核对 arXiv 页面 |
+| 会议 / 年份 | CVPR 2025 | 已核对 CVF Open Access 页面 |
+| arXiv | 2412.01506 | 已核对 |
+| 链接 | https://arxiv.org/abs/2412.01506 | — |
+| 许可 | **未核对**具体许可条款 | unknown |
+| 实际读取范围 | 摘要（结构教学用） | 仅结构层面引用 |
+
+**合规短摘录**
+
+> "…a unified Structured LATent (SLAT) representation which allows decoding to different output formats…"
+> "…significantly surpassing existing methods, including recent ones at similar scales."
 
 **4-component 拆解**：
 
@@ -45,9 +78,24 @@
 
 ---
 
-## Abstract 3: TAR3D (范式迁移型)
+## Abstract 3: TAR3D（范式迁移型）
 
-> We present TAR3D, a novel framework that consists of a 3D-aware Vector Quantized-Variational AutoEncoder (VQ-VAE) and a Generative Pre-trained Transformer (GPT) to generate high-quality 3D assets. The core insight of this work is to migrate the multimodal unification and promising learning capabilities of the next-token prediction paradigm to conditional 3D object generation. To achieve this, the 3D VQ-VAE first encodes a wide range of 3D shapes into a compact triplane latent space and utilizes a set of discrete representations from a trainable codebook to reconstruct fine-grained geometries under the supervision of query point occupancy. Then, the 3D GPT, equipped with a custom triplane position embedding called TriPE, predicts the codebook index sequence with prefilling prompt tokens in an autoregressive manner so that the composition of 3D geometries can be modeled part by part. Extensive experiments on several public 3D datasets demonstrate that TAR3D can achieve superior generation quality over existing methods in text-to-3D and image-to-3D tasks.
+**来源登记**
+
+| 字段 | 内容 | 核实状态 |
+|---|---|---|
+| Paper ID | TAR3D | — |
+| 标题 | TAR3D: Creating High-Quality 3D Assets via Next-Part Prediction | 已核对 arXiv / CVF 页面 |
+| 会议 / 年份 | ICCV 2025 | 已核对 CVF Open Access 页面 |
+| arXiv | 2412.16919 | 已核对 |
+| 链接 | https://arxiv.org/abs/2412.16919 | — |
+| 许可 | **未核对**具体许可条款 | unknown |
+| 实际读取范围 | 摘要（结构教学用） | 仅结构层面引用 |
+
+**合规短摘录**
+
+> "…migrate the multimodal unification and promising learning capabilities of the next-token prediction paradigm to conditional 3D object generation."
+> "…can achieve superior generation quality over existing methods in text-to-3D and image-to-3D tasks."
 
 **4-component 拆解**：
 
@@ -62,9 +110,24 @@
 
 ---
 
-## Abstract 4: MAR-3D (挑战-方案型)
+## Abstract 4: MAR-3D（挑战-方案型）
 
-> Recent advances in auto-regressive transformers have revolutionized generative modeling across different domains, from language processing to visual generation, demonstrating remarkable capabilities. However, applying these advances to 3D generation presents three key challenges: the unordered nature of 3D data conflicts with sequential next token prediction paradigm, conventional vector quantization approaches incur substantial compression loss when applied to 3D meshes, and the lack of efficient scaling strategies for higher resolution latent prediction. To address these challenges, we introduce MAR-3D, which integrates a pyramid variational autoencoder with a cascaded masked auto-regressive transformer (Cascaded MAR) for progressive latent upscaling in the continuous space. Our architecture employs random masking during training and autoregressive denoising in random order during inference, naturally accommodating the unordered property of 3D latent tokens. Additionally, we propose a cascaded training strategy with condition augmentation that enables efficiently up-scale the latent token resolution with fast convergence. Extensive experiments demonstrate that MAR-3D not only achieves superior performance and generalization capabilities compared to existing methods but also exhibits enhanced scaling capabilities compared to joint distribution modeling approaches (e.g., diffusion transformers).
+**来源登记**
+
+| 字段 | 内容 | 核实状态 |
+|---|---|---|
+| Paper ID | MAR-3D | — |
+| 标题 | MAR-3D: Progressive Masked Auto-regressor for High-Resolution 3D Generation | 已核对 arXiv / CVF 页面 |
+| 会议 / 年份 | CVPR 2025 | 已核对 CVF Open Access 页面 |
+| arXiv | 2503.20519 | 已核对 |
+| 链接 | https://arxiv.org/abs/2503.20519 | — |
+| 许可 | **未核对**具体许可条款 | unknown |
+| 实际读取范围 | 摘要（结构教学用） | 仅结构层面引用 |
+
+**合规短摘录**
+
+> "…applying these advances to 3D generation presents three key challenges: the unordered nature of 3D data…"
+> "…achieves superior performance and generalization capabilities compared to existing methods…"
 
 **4-component 拆解**：
 
@@ -79,18 +142,9 @@
 
 ---
 
-## Abstract 5: VAR-3D (改写范例——从 SAR3D 派生)
+## Abstract 5: VAR-3D（改写范例——从 SAR3D 派生，非出版来源）
 
-> Recent advances in auto-regressive transformers have achieved remarkable success in generative modeling. However, text-to-3D generation remains challenging, primarily due to bottlenecks in learning discrete 3D representations. Specifically, existing approaches often suffer from information loss during encoding, causing representational distortion before the quantization process. This effect is further amplified by vector quantization, ultimately degrading the geometric coherence of text-conditioned 3D shapes. Moreover, the conventional two-stage training paradigm induces an objective mismatch between reconstruction and text-conditioned auto-regressive generation. To address these issues, we propose View-aware Auto Regressive 3D (VAR-3D), which integrates a view-aware 3D Vector Quantized-Variational AutoEncoder (VQ-VAE) to convert the complex geometric structure of 3D models into discrete tokens. Additionally, we introduce a rendering-supervised training strategy that couples discrete token prediction with visual reconstruction, encouraging the generative process to better preserve visual fidelity and structural consistency relative to the input text. Experiments demonstrate that VAR-3D significantly outperforms existing methods in both generation quality and text-3D alignment.
-
-**4-component 拆解**：
-
-| # | 组件 | 内容 |
-|---|---|---|
-| 1 | 背景 | AR transformer 在生成上成功 |
-| 2 | 不足 | 3 个 limitation（信息损失 / 几何一致性差 / 两阶段目标 mismatch） |
-| 3 | 方法 | VAR-3D：view-aware VQ-VAE + rendering-supervised 训练 |
-| 4 | 实验 | 优于 SOTA in generation quality + text-3D alignment |
+> ⚠️ 这一条是**教学用改写文本**，用于演示"同一范式、不同 limitation"的写法。它不是任何已发表论文，**不可标为论文原句**，也不能作为事实来源引用。
 
 **改写要点（vs SAR3D）**：
 
@@ -127,3 +181,11 @@ significantly outperforms existing methods in both X and Y.
 中文口诀：**背景 + 你的卖点 + 实现细节（粗糙）+ 实验结果**。
 
 "实现细节" 不要写公式、不要列公式编号——abstract 层面只要 1-2 个关键模块名 + 一个量化加速 / 提升数字即可。
+
+---
+
+## 引用纪律（与 `resources/papers/` 一致）
+
+- 外部论文**只存合规短摘录**（节选 + 省略号）+ 来源登记（标题 / arXiv ID / 会议 / 链接 / 许可状态 / 读取范围）。
+- 完整摘要、章节正文不放进本仓；需要时从 arXiv / 会议页读原文，并按 `traceability-workflow.md` 落来源记录。
+- "未核对"就是未核对，不要写成"已核对"；许可状态不确定时写 unknown。
