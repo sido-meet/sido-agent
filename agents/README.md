@@ -1,23 +1,26 @@
 # 角色与编排
 
-多角色 Agent（subagent）的角色定义与协作编排。
+多角色 Agent（subagent）的角色定义与协作编排。每个组合一个目录，角色正文与 harness 无关。
 
 ```text
 agents/
-├── strict-dev-team/            角色组合：strict-dev-team
-│   ├── catalog.json            角色清单（名字 / 场景 / 权限 / 描述）
-│   ├── developer.md            角色正文
-│   ├── tester.md               角色正文
-│   ├── reviewer.md             角色正文
-│   └── workflows/
-│       └── strict-development.md   协作编排流程
-├── tools/
-│   ├── agents.py               多 harness 渲染 + 安装脚本
-│   └── test_agents.py          脚本测试
-└── archive/movie-agent/        已废弃的早期组合（保留供追溯）
+├── strict-dev-team/            通用开发团队
+│   ├── catalog.json            角色清单（名字 / 场景 / 描述 / 权限 / 正文路径）
+│   ├── developer.md
+│   ├── tester.md
+│   ├── reviewer.md
+│   └── workflows/strict-development.md
+└── movie-agent/                面向具体项目的开发团队
+    ├── catalog.json
+    ├── developer.md
+    ├── tester.md
+    ├── reviewer.md
+    └── workflows/multi-agent-workflow.md
 ```
 
-## strict-dev-team
+## 组合
+
+### strict-dev-team
 
 严格分工的软件开发、测试与审查。
 
@@ -29,35 +32,41 @@ agents/
 
 协作编排流程（可选，只有调用者明确启用才生效）：[strict-development.md](strict-dev-team/workflows/strict-development.md)。主会话担任 Orchestrator，运行成员必须是彼此独立的子 Agent，否则报告能力缺口，不伪造独立审查。
 
-角色正文是**与 harness 无关**的纯文本：frontmatter 只声明 `name` / `description` / `tools`，具体落盘格式由安装脚本按目标 harness 生成。
+### movie-agent
+
+面向具体项目的开发团队，角色分工相同，流程换成项目自己的多 Agent 规则。
+
+| 角色 | 权限 | 职责 |
+|---|---|---|
+| [developer](movie-agent/developer.md) | write | 生产代码实现与实现缺陷修复 |
+| [tester](movie-agent/tester.md) | write | 测试设计、测试代码、回归测试、失败分析 |
+| [reviewer](movie-agent/reviewer.md) | read | 只读代码审查，输出带证据的问题和版本一致的结论 |
+
+协作编排流程：[multi-agent-workflow.md](movie-agent/workflows/multi-agent-workflow.md)
 
 ## 安装
 
-```powershell
-# 看有哪些组合与角色
-python agents/tools/agents.py list
+角色正文自带 frontmatter（`name` / `description` / `tools`），直接复制即可：
 
-# 装到某个项目（Claude Code 格式）
-python agents/tools/agents.py install --bundle strict-dev-team --harness claude --project E:\Projects\your-project --dry-run
-```
-
-支持的 harness：`claude`、`codex`、`workbuddy`、`codebuddy`。安装后的角色名带组合前缀（如 `strict-dev-team-reviewer`），多组合装进同一项目也不会撞名。
-
-**落盘位置**：
-
-| harness | 路径 |
+| 客户端 | 位置 |
 |---|---|
-| claude | `.claude/agents/<bundle>-<role>.md` |
-| codex | `.codex/agents/<bundle>-<role>.toml` |
-| codebuddy | `.codebuddy/agents/<bundle>-<role>.md` |
-| 全部 | `.sido-agents/<bundle>/workflows/*.md`（协作流程） |
+| Claude Code | `~/.claude/agents/<role>.md`（用户级）或 `<repo>/.claude/agents/<role>.md`（项目级） |
+| Codex | `~/.codex/agents/<role>.toml`（用户级）或 `<repo>/.codex/agents/<role>.toml`（项目级） |
 
-**安全语义**：目标文件已存在且内容不同 → 整个安装中止，一个文件都不写（需手动合并）；内容相同 → 幂等跳过；只读角色自动获得 `Read, Grep, Glob` 与 `disallowedTools: Write, Edit, Bash`，Codex 下额外加 `sandbox_mode = "read-only"`。
+Claude Code 直接用 `.md` 即可。Codex 用 TOML，字段对应关系：
 
-不想用脚本时，Claude Code 可以直接复制 `agents/<bundle>/<role>.md` 到 `~/.claude/agents/`（文件本身已带可用 frontmatter）。
-
-## 测试
-
-```powershell
-python agents/tools/test_agents.py
+```toml
+name = "developer"
+description = "负责生产代码实现与 implementation bug 修复。"
+developer_instructions = "<角色正文去掉 frontmatter>"
+# 只读角色再加一行：
+sandbox_mode = "read-only"
 ```
+
+协作流程放到项目里 `<repo>/.sido-agents/<bundle>/workflows/`，正文里引用 `multi-agent-workflow` 规则的地方对应改成本地路径。
+
+## 约定
+
+- **角色正文与 harness 无关**：`.md` 只写角色本身，格式差异由使用者按目标客户端调整。
+- **角色清单是唯一入口**：`catalog.json` 登记角色名、场景、描述、权限（`read` / `write`）和正文路径；新增角色必须同步登记。
+- **协作流程单独放**：放在 `<bundle>/workflows/`，不要塞进角色正文。

@@ -27,9 +27,7 @@ sido-agent/
 ├── README.md                 全资产索引 + 安装说明
 ├── AGENTS.md                 仓库自身的 agent 约定
 ├── skills/<name>/            一个 Skill 一个目录，含 SKILL.md（可带 references/ scripts/ assets/）
-├── agents/<bundle>/          一个角色组合一个目录：角色正文 + catalog.json + workflows/
-├── agents/tools/             角色安装脚本（多 harness 渲染 + 安全写入）
-└── agents/archive/           已废弃的历史组合
+└── agents/<bundle>/          一个角色组合一个目录：角色正文 + catalog.json + workflows/
 ```
 
 ---
@@ -52,15 +50,14 @@ sido-agent/
 
 ## 👥 角色与编排
 
-角色组合（subagent bundle）：**strict-dev-team** —— 严格分工的软件开发、测试与审查。
+两个角色组合，每个组合含 developer / tester / reviewer 三个角色和一份协作流程。
 
-| 角色 | 权限 | 职责 |
+| 组合 | 角色 | 流程 |
 |---|---|---|
-| [developer](./agents/strict-dev-team/developer.md) | write | 实现生产代码、修复实现缺陷，不动测试代码 |
-| [tester](./agents/strict-dev-team/tester.md) | write | 设计与执行有效测试、分析失败，生产缺陷交回 developer |
-| [reviewer](./agents/strict-dev-team/reviewer.md) | read | 只读审查，输出带证据的问题和版本一致的结论 |
+| **strict-dev-team** | [developer](./agents/strict-dev-team/developer.md) · [tester](./agents/strict-dev-team/tester.md) · [reviewer](./agents/strict-dev-team/reviewer.md) | [strict-development.md](./agents/strict-dev-team/workflows/strict-development.md) |
+| **movie-agent** | [developer](./agents/movie-agent/developer.md) · [tester](./agents/movie-agent/tester.md) · [reviewer](./agents/movie-agent/reviewer.md) | [multi-agent-workflow.md](./agents/movie-agent/workflows/multi-agent-workflow.md) |
 
-协作编排流程（可选，需调用者明确启用）：[strict-development.md](./agents/strict-dev-team/workflows/strict-development.md)。安装方式见 [agents/README.md](./agents/README.md)。
+角色正文与 harness 无关，安装方式见 [agents/README.md](./agents/README.md)。
 
 ---
 
@@ -103,11 +100,12 @@ cp -R sido-agent/skills/paper-write-skill ~/.agents/skills/
 
 ### 角色组合
 
-```powershell
-python agents/tools/agents.py install --bundle strict-dev-team --harness claude --project E:\Projects\your-project
-```
+角色正文自带 frontmatter，复制到对应目录即可：
 
-脚本会把角色渲染成 claude / codex / workbuddy / codebuddy 四种格式并装进目标项目，详见 [agents/README.md](./agents/README.md)。
+| 客户端 | 位置 |
+|---|---|
+| Claude Code | `~/.claude/agents/<role>.md` 或 `<repo>/.claude/agents/<role>.md` |
+| Codex | `~/.codex/agents/<role>.toml` 或 `<repo>/.codex/agents/<role>.toml`（字段映射见 [agents/README.md](./agents/README.md)） |
 
 ---
 
@@ -120,7 +118,7 @@ python agents/tools/agents.py install --bundle strict-dev-team --harness claude 
 - **长素材放 `references/`**，脚本放 `scripts/`，模板放 `assets/`，`SKILL.md` 正文只留流程本身。
 - **提示词也按 Skill 写**：正文要写成 Agent 可直接执行的指令，不要留「请复制下面这段提示词」这类面向人的措辞。
 - **一份内容只存一处**：提示词正文只存在于 `SKILL.md`。
-- **角色正文与 harness 无关**：`agents/<bundle>/<role>.md` 只写角色本身，格式转换交给 `agents/tools/agents.py`。
+- **角色正文与 harness 无关**：`agents/<bundle>/<role>.md` 只写角色本身。
 - 一个 Skill 只解决一件事；多阶段的流程写在一个 Skill 里用阶段小节区分，不要拆成多个 Skill。
 
 ## ➕ 增加一个资产
@@ -135,9 +133,9 @@ python agents/tools/agents.py install --bundle strict-dev-team --harness claude 
 **角色组合：**
 
 1. 新建 `agents/<bundle>/`，在 `catalog.json` 里登记角色（`name` / `scenario` / `description` / `prompt` / `access`）。
-2. 角色正文写成 `agents/<bundle>/<role>.md`，frontmatter 只声明 `name` / `description` / `tools`。
+2. 角色正文写成 `agents/<bundle>/<role>.md`，frontmatter 声明 `name` / `description` / `tools`。
 3. 协作流程放 `agents/<bundle>/workflows/`。
-4. 跑 `python agents/tools/test_agents.py` 确认渲染与安装行为没坏。
+4. 在本文件的角色表里加一行。
 
 ---
 

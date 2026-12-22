@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "agents": [
+    {
+      "name": "developer",
+      "scenario": "movie-agent",
+      "description": "负责生产代码实现与 implementation bug 修复。",
+      "prompt": "developer.md",
+      "access": "write"
+    },
+    {
+      "name": "tester",
+      "scenario": "movie-agent",
+      "description": "负责测试设计、测试代码、回归测试和失败分析。",
+      "prompt": "tester.md",
+      "access": "write"
+    },
+    {
+      "name": "reviewer",
+      "scenario": "movie-agent",
+      "description": "只读代码审查，输出带证据的问题和版本一致的结论。",
+      "prompt": "reviewer.md",
+      "access": "read"
+    }
+  ]
+}
