@@ -2,7 +2,7 @@
 
 # 🧰 SIDO Agent
 
-#### 我每天在用、自己跑通过的 Agent 资产，全部收敛成 Skill + 角色定义
+#### 我每天在用、自己跑通过的 Agent 资产：Skill + 角色 + 编排
 
 [![License](https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge)](./LICENSE)
 [![Skills](https://img.shields.io/badge/Skills-9-10B981?style=for-the-badge)](#-目录)
@@ -14,7 +14,7 @@
 
 </div>
 
-以前分在 `sido-skills`（方法论 Skill）和 `sido-prompts`（提示词）两个仓库的资产，现在合成一个**纯资产仓**：每个 Skill 一个目录、每个角色一个文件，AI 直接加载执行。
+以前分在 `sido-skills`（方法论 Skill）、`sido-prompts`（提示词）、`sido-agents`（角色组合）三个仓库的资产，现在合成一个**资产仓**：每个 Skill 一个目录、每个角色组合一个目录，AI 直接加载执行。
 
 所有 Skill 都遵循 [Agent Skills](https://agentskills.io) 开放标准。Codex、VS Code Copilot、Claude Code 等兼容该标准的 Agent 都能装。
 
@@ -27,7 +27,9 @@ sido-agent/
 ├── README.md                 全资产索引 + 安装说明
 ├── AGENTS.md                 仓库自身的 agent 约定
 ├── skills/<name>/            一个 Skill 一个目录，含 SKILL.md（可带 references/ scripts/ assets/）
-├── agents/<name>.md          角色定义（subagent）
+├── agents/<bundle>/          一个角色组合一个目录：角色正文 + catalog.json + workflows/
+├── agents/tools/             角色安装脚本（多 harness 渲染 + 安全写入）
+├── agents/archive/           已废弃的历史组合
 └── templates/                新增资产时复用的模板
 ```
 
@@ -49,21 +51,23 @@ sido-agent/
 
 后四条 `repo-` 开头的是同一套**仓库体检**流程的四个阶段，各自独立可用，也可以按 ①→②→③→④ 顺序递进：考古的结论直接喂给接手成本评估，交付瓶颈与复杂度判断再喂给复盘沉淀。
 
-## 👥 角色定义
+## 👥 角色与编排
+
+角色组合（subagent bundle）：**strict-dev-team** —— 严格分工的软件开发、测试与审查。
 
 | 角色 | 权限 | 职责 |
 |---|---|---|
-| [developer](./agents/developer.md) | write | 实现生产代码、修复实现缺陷，不动测试代码 |
-| [tester](./agents/tester.md) | write | 设计与执行有效测试、分析失败，生产缺陷交回 developer |
-| [reviewer](./agents/reviewer.md) | read | 只读审查，输出带证据的问题和版本一致的结论 |
+| [developer](./agents/strict-dev-team/developer.md) | write | 实现生产代码、修复实现缺陷，不动测试代码 |
+| [tester](./agents/strict-dev-team/tester.md) | write | 设计与执行有效测试、分析失败，生产缺陷交回 developer |
+| [reviewer](./agents/strict-dev-team/reviewer.md) | read | 只读审查，输出带证据的问题和版本一致的结论 |
 
-协作流程（可选，需调用者明确启用）：[workflows/strict-development.md](./agents/workflows/strict-development.md)。安装方式见 [agents/README.md](./agents/README.md)。
+协作编排流程（可选，需调用者明确启用）：[strict-development.md](./agents/strict-dev-team/workflows/strict-development.md)。安装方式见 [agents/README.md](./agents/README.md)。
 
 ---
 
 ## 📦 安装方式
 
-### 方式 A：把仓库给 Agent（推荐）
+### Skill：把仓库给 Agent（推荐）
 
 在 Claude Code、Codex、VS Code Copilot 等支持 Agent Skills 的工具里，直接说：
 
@@ -86,7 +90,7 @@ sido-agent/
 >
 >> Windows 用户把 `~` 换成 `%USERPROFILE%`。
 
-### 方式 B：手动复制
+### Skill：手动复制
 
 ```bash
 git clone https://github.com/sido-meet/sido-agent.git
@@ -94,9 +98,17 @@ git clone https://github.com/sido-meet/sido-agent.git
 cp -R sido-agent/skills/paper-write-skill ~/.agents/skills/
 ```
 
-### 方式 C：只要提示词文本
+### Skill：只要提示词文本
 
 每个 `SKILL.md` 的正文就是可独立使用的提示词原文。需要贴到任何对话窗口（ChatGPT、Gemini、网页版等）时，直接复制正文即可。
+
+### 角色组合
+
+```powershell
+python agents/tools/agents.py install --bundle strict-dev-team --harness claude --project E:\Projects\your-project
+```
+
+脚本会把角色渲染成 claude / codex / workbuddy / codebuddy 四种格式并装进目标项目，详见 [agents/README.md](./agents/README.md)。
 
 ---
 
@@ -109,14 +121,24 @@ cp -R sido-agent/skills/paper-write-skill ~/.agents/skills/
 - **长素材放 `references/`**，脚本放 `scripts/`，模板放 `assets/`，`SKILL.md` 正文只留流程本身。
 - **提示词也按 Skill 写**：正文要写成 Agent 可直接执行的指令，不要留「请复制下面这段提示词」这类面向人的措辞。
 - **一份内容只存一处**：提示词正文只存在于 `SKILL.md`。
+- **角色正文与 harness 无关**：`agents/<bundle>/<role>.md` 只写角色本身，格式转换交给 `agents/tools/agents.py`。
 - 一个 Skill 只解决一件事；多阶段的流程写在一个 Skill 里用阶段小节区分，不要拆成多个 Skill。
 
 ## ➕ 增加一个资产
+
+**Skill：**
 
 1. 新建 `skills/<asset-name>/`，小写字母、数字、短横线，以字母开头。
 2. 复制 [templates/skill-template.md](templates/skill-template.md) 写成 `SKILL.md`：frontmatter 至少包含 `name` 和 `description`，正文是流程或提示词原文。
 3. 复制 [templates/readme-template.md](templates/readme-template.md) 写成 `README.md`：用途、什么时候用、怎么用、输出包含什么、设计约束。
 4. 在本文件的索引表里加一行。
+
+**角色组合：**
+
+1. 新建 `agents/<bundle>/`，在 `catalog.json` 里登记角色（`name` / `scenario` / `description` / `prompt` / `access`）。
+2. 角色正文写成 `agents/<bundle>/<role>.md`，frontmatter 只声明 `name` / `description` / `tools`。
+3. 协作流程放 `agents/<bundle>/workflows/`。
+4. 跑 `python -m unittest discover -s agents/tools -p "test_*.py" -v` 确认渲染与安装行为没坏。
 
 ---
 
@@ -124,11 +146,10 @@ cp -R sido-agent/skills/paper-write-skill ~/.agents/skills/
 
 | 仓库 | 内容 |
 |---|---|
-| [sido-agents](https://github.com/sido-meet/sido-agents) | 角色组合的工程化版本：构建脚本、多 harness 导出（本仓 `agents/` 是角色正文的可读副本） |
 | [sido-pets](https://github.com/sido-meet/sido-pets) | 桌面宠物（sprite 二进制资产，独立仓库：安装通道不同，不混进资产仓） |
 | [sido-meet.github.io](https://sido-meet.github.io) | 内容站点 |
 
-旧仓 `sido-skills` / `sido-prompts` 的历史保留在本仓的归档分支 `archive/sido-skills-main`、`archive/sido-prompts-main`。
+旧仓 `sido-skills` / `sido-prompts` / `sido-agents` 的历史保留在本仓的归档分支 `archive/sido-skills-main`、`archive/sido-prompts-main`、`archive/sido-agents-main`。
 
 ## 📄 License
 
