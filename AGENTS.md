@@ -28,6 +28,21 @@ sido-agent/
 - **协作流程单独放**：放在 `agents/<bundle>/workflows/`，不要塞进角色正文。
 - **一个组合一个目录**：不同组合平级并列（`agents/strict-dev-team/`、`agents/movie-agent/`），不要互相嵌套，也不要建 `archive/` 中转层——废弃的组合直接删，历史在 git 里。
 
+## 提交前自检
+
+本仓是公开仓库，提交前必须确认没有夹带机密或本地隐私：
+
+- **没有密钥**：API key / token / 私钥 / 密码 / `.env` / `*.pem` 一律不进仓（`.gitignore` 已挡常见文件名，但不挡内容）。
+- **没有本地绝对路径**：不要写 `E:\...`、`C:\Users\...`、`/home/<你>/...` 这类路径，用占位符（如 `E:\Projects\your-project`）。
+- **没有真实邮箱、内网地址、个人账号信息**。
+- **外部材料只存合规短摘录**并标明出处：论文正文/完整摘要不整段搬运，只保留必要的短引例 + 来源登记（见 `resources/papers/` 的写法）；引用他人材料要写清来源与许可状态。
+- 扫描命令：
+
+```powershell
+git grep -n -I -E "(sk-|ghp_|AKIA|AIza|xox[bp]-|BEGIN [A-Z ]*PRIVATE KEY)" --all
+git grep -n -I -E "[A-Za-z]:[/\\](Projects|Users)" --all
+```
+
 ## 通用
 
 - 新增资产时照着同目录已有资产的写法来（`skills/*/` 里挑一个结构最接近的），并同步更新根 README 的索引表。

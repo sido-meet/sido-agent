@@ -1,3 +1,18 @@
+# 构建产物
 dist/
 __pycache__/
 *.pyc
+
+# 凭据与本地机密（不要提交）
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials.json
+secrets/
+.netrc
+.npmrc
