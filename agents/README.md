@@ -59,5 +59,5 @@ python agents/tools/agents.py install --bundle strict-dev-team --harness claude 
 ## 测试
 
 ```powershell
-python -m unittest discover -s agents/tools -p "test_*.py" -v
+python agents/tools/test_agents.py
 ```

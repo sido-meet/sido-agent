@@ -137,7 +137,7 @@ python agents/tools/agents.py install --bundle strict-dev-team --harness claude 
 1. 新建 `agents/<bundle>/`，在 `catalog.json` 里登记角色（`name` / `scenario` / `description` / `prompt` / `access`）。
 2. 角色正文写成 `agents/<bundle>/<role>.md`，frontmatter 只声明 `name` / `description` / `tools`。
 3. 协作流程放 `agents/<bundle>/workflows/`。
-4. 跑 `python -m unittest discover -s agents/tools -p "test_*.py" -v` 确认渲染与安装行为没坏。
+4. 跑 `python agents/tools/test_agents.py` 确认渲染与安装行为没坏。
 
 ---
 

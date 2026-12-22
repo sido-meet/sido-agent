@@ -28,7 +28,7 @@ sido-agent/
 - **角色正文与 harness 无关**：`agents/<bundle>/<role>.md` 只写角色本身（frontmatter 声明 `name` / `description` / `tools`），Claude / Codex / WorkBuddy / CodeBuddy 的格式差异由 `agents/tools/agents.py` 生成。
 - **角色清单是唯一入口**：`agents/<bundle>/catalog.json` 登记角色名、场景、描述、权限（`read` / `write`）和正文路径；新增角色必须同步登记。
 - **协作流程单独放**：放在 `agents/<bundle>/workflows/`，不要塞进角色正文。
-- **改完跑测试**：`python -m unittest discover -s agents/tools -p "test_*.py" -v`。
+- **改完跑测试**：`python agents/tools/test_agents.py`。
 - **已废弃的组合进 `agents/archive/`**，不要直接删，历史仓库里也留了痕迹。
 
 ## 通用
