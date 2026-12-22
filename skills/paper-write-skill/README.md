@@ -8,7 +8,7 @@ A traceable 5-step academic writing workflow: 找 → 看并记录 → 借鉴 �
 
 四层资源逐级提炼：Examples（原文与实测统计）→ Analyses（深度逐句分析，可绑定原文）→ Strategies（可迁移规律与适用条件）→ Templates（论证功能层的简洁写作指南，格式见 [模板提炼规范](references/template-guide.md)）。当前摘要模板 `problem-progression-v3`（问题递进与互补机制型）由 DPC-2604.15163 摘要提炼，provisional、single-source；DPC 的四份资源同时作为职责分离的参考样例。其它章节在实际读取论文后积累，不虚报已学习。资源库与用户项目写作记录分离；公开仓库不默认保存未经许可全文。
 
-`scripts/static_check.py` 可随时运行，检查相对链接、资源 front matter 与模板预算加总；`scripts/run-eval.ps1` 用 mcode 顺序跑对照实验（见 [workspace 说明](workspace/README.md)）。
+`scripts/static_check.py` 可随时运行（支持 `--resources <项目知识库目录>` 与 `--strict`），检查相对链接、资源 front matter、`evidence_level` 与 `sources` 门禁、索引双向一致性、四层结构与模板预算（支持 `M<N>` 和 `P<N>`）；`scripts/run-eval.ps1` 用 mcode 顺序跑对照实验（见 [workspace 说明](workspace/README.md)）。
 
 ## What it does
 
