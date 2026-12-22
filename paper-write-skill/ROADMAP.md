@@ -1,6 +1,12 @@
 # Paper-Write-Skill Roadmap
 
-当前 SKILL.md 描述的是 **v1.0** 的能力。本文件列出下一轮迭代（v2.0 / v2.1 / v3.0）的方向，按**用户实际使用中的痛点**驱动。
+2026-12-21（第三轮）：补齐来源核实状态、未读章节拒绝、缺口记录与模板三项分列（意图/目的/验收）规则；用 Claude 原生子代理完成 4 任务 × 3 条件盲评：current 20/20，baseline 18/20，noskill 18/20（差异仅来自 T1.c/T4.d 的三字段分列；T2/T3 已饱和）。mcode 仍被 Token Plan 配额 2056 阻塞。详见 `workspace/iteration-2/report.md` 第 9 节。
+
+2026-12-21（第二轮）：Skill 指令与资源层完成一批定向修复——触发描述加入中文触发词、新增“快速路由”表、Step 1 增加真实来源核对与未读取范围登记、模板 v2 补齐 schema 字段并按“必需 194 + 可选 56 = 250”对齐预算、新增 1 篇真实论文来源（P-ATTN-2017，arXiv:1706.03762v7）的来源记录与摘要分析（含实测统计）、新增 `scripts/static_check.py` 与 `scripts/run-eval.ps1`（mcode 顺序评估跑道）、评估夹具新增 T4 真实论文任务。**行为对照实验因 Token Plan 配额（2056）中断，尚未取得三条件对比数据**；恢复后按 `workspace/iteration-2/report.md` 第 8.5 节执行。
+
+2026-12-21：新增写作知识积累与复用工作流、分章节分析规范、资源索引及受约束摘要模板。保留原有溯源回测。原文复核、跨章节导入及行为评估尚待执行；新增用例见 workspace/evals/knowledge-cases.md。
+
+2026-10-05 更新：SKILL.md 已加入写前章节/逐句分析记录、句子级溯源、写后差异回测和修订复查。以下保留原始规划作为历史背景；其中血缘追踪和主动自审的流程要求已落地，但 iteration-2/3 行为评估及原定量化目标尚未验证。执行以 SKILL.md 和 references/traceability-workflow.md 为准，旧版的固定四组件及相似度标准不再适用。
 
 > 每个方向背后都有一次 `workspace/iteration-N/` 的评估数据支撑——roadmap 不是猜测，是被 `iteration-1/` 验证完的现状里挤出来的下一刀。
 

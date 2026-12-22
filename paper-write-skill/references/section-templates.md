@@ -1,6 +1,8 @@
-# Section Templates (按论文 section 拆解的 4-component)
+# Section Templates（按章节选择结构）
 
-`SKILL.md` 里 abstract 的 4-component 是 `[背景 → 不足 → 方法 → 实验]`。其他 section 的 4-component 不同。下表是各 section 的"骨架"，skill 在 Mode A 时直接套这个骨架，再填用户内容。
+以下是候选结构和教学句式，不是论文原句或强制顺序。先按 `traceability-workflow.md` 分析并记录真实参考的对应章节，再决定结构；不能用通用模板替代来源记录。四组件仅是摘要的一种组织方式。示例中的数字、SOTA、显著性及因果主张必须有用户证据才能写入正文。
+
+本文件为历史教学候选。优先使用 resources/index.md 中适配的受约束模板；固定组件数、贡献条数、训练目标、显著性及句式均非通用硬要求。新模板提取遵循 section-analysis-guide.md 与 resource-schema.md。
 
 ---
 
@@ -219,9 +221,9 @@ that ... . To address this concern, we have:
 
 ---
 
-## 总结：通用 4-component 变形
+## 各章节候选结构
 
-| Section | 4-component |
+| Section | 候选结构 |
 |---|---|
 | Abstract | 背景 + 不足 + 方法 + 实验 |
 | Introduction | 背景 + gap + 本文 idea + 方法拆解 + 实验 |
