@@ -89,8 +89,8 @@ cp -R sido-agent/paper-write-skill ~/.agents/skills/
 ## ➕ 增加一个资产
 
 1. 新建顶层目录 `<asset-name>/`，小写字母、数字、短横线，以字母开头。
-2. 写 `SKILL.md`：frontmatter 至少包含 `name` 和 `description`，正文是流程或提示词原文。
-3. 写 `README.md`：用途、什么时候用、怎么用、输出包含什么、设计约束。
+2. 复制 [templates/skill-template.md](templates/skill-template.md) 写成 `SKILL.md`：frontmatter 至少包含 `name` 和 `description`，正文是流程或提示词原文。
+3. 复制 [templates/readme-template.md](templates/readme-template.md) 写成 `README.md`：用途、什么时候用、怎么用、输出包含什么、设计约束。
 4. 在本文件的目录表里加一行。
 
 ---
