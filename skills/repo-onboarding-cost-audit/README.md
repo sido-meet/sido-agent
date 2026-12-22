@@ -56,7 +56,7 @@
 ## 目录
 
 ```text
-repo-onboarding-cost-audit/
+skills/repo-onboarding-cost-audit/
 ├── README.md    本文件：用途、使用方式、设计约束
 ├── SKILL.md    给 Agent 执行用：元数据 + 使用方式 + 提示词正文
 └── PROMPT.md   迁移指针（正文已并入 SKILL.md）

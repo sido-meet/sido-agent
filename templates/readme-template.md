@@ -19,13 +19,13 @@
 
 **方式 B：手动填输入**
 
-1. 打开 [SKILL.md](SKILL.md)，替换输入槽位：
+1. 打开 `SKILL.md`，替换输入槽位：
    - <输入槽位 1>
 2. 提交给 Agent；槽位缺失时它会先反问补齐。
 
 **方式 C：只要提示词文本**
 
-[SKILL.md](SKILL.md) 正文就是完整提示词，可直接贴进任何对话窗口（ChatGPT / Gemini / 网页版）。
+`SKILL.md` 正文就是完整提示词，可直接贴进任何对话窗口（ChatGPT / Gemini / 网页版）。
 
 ## 输出包含什么
 
@@ -42,7 +42,7 @@
 ## 目录
 
 ```text
-<资产名>/
+skills/<资产名>/
 ├── README.md    本文件：用途、使用方式、设计约束
 ├── SKILL.md    给 Agent 执行用：元数据 + 使用方式 + 正文
 └── PROMPT.md   迁移指针（正文已并入 SKILL.md）

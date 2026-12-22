@@ -6,4 +6,4 @@
 - 使用方式：Agent 需要先补齐的输入槽位
 - 正文：原提示词原文，逐字保留
 
-历史版本与迁移来源见 [sido-prompts](https://github.com/sido-meet/sido-prompts)。
+历史版本与迁移来源见 [sido-prompts 归档分支](https://github.com/sido-meet/sido-agent/tree/archive/sido-prompts-main)。

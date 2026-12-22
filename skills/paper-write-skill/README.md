@@ -27,7 +27,7 @@ The skill works for **any** paper section — abstract, introduction, related wo
 ## Repository structure
 
 ```
-paper-write-skill/
+skills/paper-write-skill/
 ├── README.md                            # this file
 ├── SKILL.md                             # main workflow, quick routing table, mandatory records and backtesting
 ├── ROADMAP.md                           # future iterations (v2.0 Traceability, v2.0 Trigger, v3.0 Self-Review)
