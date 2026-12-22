@@ -11,8 +11,7 @@ sido-agent/
 ├── skills/<name>/       一个 Skill 一个目录，含 SKILL.md
 ├── agents/<bundle>/     一个角色组合一个目录：角色正文 + catalog.json + workflows/
 ├── agents/tools/        角色安装脚本（多 harness 渲染 + 安全写入）
-├── agents/archive/      已废弃的历史组合
-└── templates/           新增资产时复用的模板
+└── agents/archive/      已废弃的历史组合
 ```
 
 ## Skill 约定
@@ -34,7 +33,7 @@ sido-agent/
 
 ## 通用
 
-- 新增资产时复制 `templates/` 里的模板，并同步更新根 README 的索引表。
+- 新增资产时照着同目录已有资产的写法来（`skills/*/` 里挑一个结构最接近的），并同步更新根 README 的索引表。
 - 改动后至少确认：
   1. 每个 `skills/*/SKILL.md` 的 frontmatter 有 `name` 和 `description`，`name` 等于目录名。
   2. `SKILL.md` 与 README 里的相对链接都能解析到实际文件。

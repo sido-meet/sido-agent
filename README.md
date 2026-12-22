@@ -29,8 +29,7 @@ sido-agent/
 ├── skills/<name>/            一个 Skill 一个目录，含 SKILL.md（可带 references/ scripts/ assets/）
 ├── agents/<bundle>/          一个角色组合一个目录：角色正文 + catalog.json + workflows/
 ├── agents/tools/             角色安装脚本（多 harness 渲染 + 安全写入）
-├── agents/archive/           已废弃的历史组合
-└── templates/                新增资产时复用的模板
+└── agents/archive/           已废弃的历史组合
 ```
 
 ---
@@ -129,8 +128,8 @@ python agents/tools/agents.py install --bundle strict-dev-team --harness claude 
 **Skill：**
 
 1. 新建 `skills/<asset-name>/`，小写字母、数字、短横线，以字母开头。
-2. 复制 [templates/skill-template.md](templates/skill-template.md) 写成 `SKILL.md`：frontmatter 至少包含 `name` 和 `description`，正文是流程或提示词原文。
-3. 复制 [templates/readme-template.md](templates/readme-template.md) 写成 `README.md`：用途、什么时候用、怎么用、输出包含什么、设计约束。
+2. 写 `SKILL.md`：frontmatter 至少包含 `name`（等于目录名）和 `description`（做什么 + 什么时候用），正文是 Agent 可直接执行的流程或提示词原文。
+3. 写 `README.md`：用途、什么时候用、怎么用、输出包含什么、设计约束。写法参考同目录下已有 Skill 的 README。
 4. 在本文件的索引表里加一行。
 
 **角色组合：**
