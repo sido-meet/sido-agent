@@ -1,0 +1,17 @@
+# Build / packaging artifacts
+*.skill
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Python / tooling
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local eval iteration artifacts (iteration-1 is tracked as historical baseline)
+workspace/iteration-*/

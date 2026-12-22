@@ -1,0 +1,13 @@
+interface:
+  display_name: 知识库整理助手
+  short_description: 规范整理 Obsidian 和 Markdown 知识库，审计、分类、命名及安全迁移
+  default_prompt: 使用 $organize-knowledge-base 检查我的 Obsidian 知识库，制定分类和重命名规范，先给出预览。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
