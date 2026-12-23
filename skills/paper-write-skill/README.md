@@ -1,137 +1,33 @@
-# Paper-Write-Skill
+# 论文工具库
 
-A traceable 5-step academic writing workflow: 找 → 看并记录 → 借鉴 → 改写 → 修订与回测. Supports AI / CV / NLP paper writing and review.
+按任务选用任一子目录。每个子目录都是独立 Skill，父目录只提供索引和安装说明。
 
-## Writing knowledge library
-
-新增知识积累与应用双工作流：学习参考论文 → 章节拆分与功能分类 → 修辞分析 → 写作策略 → 受约束模板 → 按需检索与写作回测。入口见 [资源索引](resources/index.md)、[知识工作流](references/knowledge-workflow.md)、[章节分析指南](references/section-analysis-guide.md) 和 [资源规范](references/resource-schema.md)。
-
-四层资源逐级提炼：Examples（原文与实测统计）→ Analyses（深度逐句分析，可绑定原文）→ Strategies（可迁移规律与适用条件）→ Templates（论证功能层的简洁写作指南，格式见 [模板提炼规范](references/template-guide.md)）。当前摘要模板 `problem-progression-v3`（问题递进与互补机制型）由 DPC-2604.15163 摘要提炼，provisional、single-source；DPC 的四份资源同时作为职责分离的参考样例。其它章节在实际读取论文后积累，不虚报已学习。资源库与用户项目写作记录分离；公开仓库不默认保存未经许可全文。
-
-`scripts/static_check.py` 可随时运行（支持 `--resources <项目知识库目录>` 与 `--strict`），检查相对链接、资源 front matter、`evidence_level` 与 `sources` 门禁、索引双向一致性、四层结构与模板预算（支持 `M<N>` 和 `P<N>`）；`scripts/run-eval.ps1` 用 mcode 顺序跑对照实验（见 [workspace 说明](workspace/README.md)）。
-
-## What it does
-
-When the user is writing, drafting, polishing, or reviewing any section of an academic paper, this skill applies a structured methodology that mirrors how experienced researchers read and imitate top-venue papers:
-
-| Step | Action |
-|---|---|
-| **1. 找 (Find)** | Locate best papers in the user's sub-area (top venues: CVPR / ECCV / NeurIPS / ICML / ICLR / KDD / ACL / EMNLP / NAACL / AAAI / IJCAI / T-PAMI / IJCV) |
-| **2. 看并记录** | Analyze section structure, grammar and sentence logic; save source sentences, paper metadata and exact locations before drafting |
-| **3. 借鉴** | Plan paragraph roles, source IDs, logical connections and user evidence |
-| **4. 改写** | Draft original wording with sentence-level source and factual-evidence mappings |
-| **5. 修订与回测** | Reverse-map every sentence to sources, assess differences, improve and recheck the final version |
-
-The skill works for **any** paper section — abstract, introduction, related work, method, experiments, conclusion, rebuttal — not just abstracts.
-
-## Repository structure
-
-```
-skills/paper-write-skill/
-├── README.md                            # this file
-├── SKILL.md                             # main workflow, quick routing table, mandatory records and backtesting
-├── ROADMAP.md                           # future iterations (v2.0 Traceability, v2.0 Trigger, v3.0 Self-Review)
-├── references/
-│   ├── knowledge-workflow.md            # learn/extract/consolidate knowledge into resources/
-│   ├── template-guide.md                # distill analyses into concise, reusable writing templates
-│   ├── section-analysis-guide.md        # section taxonomy; analysis / strategy / template layers
-│   ├── resource-schema.md               # four-layer responsibilities and resource metadata
-│   ├── sample-abstracts.md              # 5 sample abstracts (4 standards + 1 rewrite demo) — teaching only
-│   ├── traceability-workflow.md         # persistent records, mappings and backtest tables
-│   └── section-templates.md             # candidate structures per section — teaching candidates, not mandates
-├── resources/                           # reusable writing knowledge (examples / analyses / strategies / templates)
-│   ├── index.md                         # retrieval entry point: read applicability before choosing a template
-│   └── abstract/
-│       ├── examples/vaswani-2017-attention.md          # verified source record (arXiv:1706.03762v7, abstract only)
-│       ├── analyses/vaswani-2017-attention-abstract-analysis.md  # measured stats + per-sentence function analysis
-│       └── templates/problem-progression-v2.md          # constrained abstract template (v1 retired, kept for history)
-├── scripts/
-│   ├── static_check.py                  # deterministic checks: links, resource front matter, budget arithmetic
-│   └── run-eval.ps1                     # sequential, resumable behaviour evaluation driven by mcode
-└── workspace/                           # evaluation data only (iteration-1, iteration-2, evals)
-```
-
-## Roadmap
-
-本次已加入写前来源分析、逐句映射和写后回测要求，详见 [记录模板](references/traceability-workflow.md)。历史规划与尚待开展的行为评估见 [ROADMAP.md](ROADMAP.md)。
-
-## Installation
-
-### Option A: Direct install (Claude Code / Cowork)
-
-Copy this folder into your Claude skills directory:
-
-```
-# macOS / Linux
-~/.claude/skills/paper-write-skill/
-
-# Windows
-%USERPROFILE%\.claude\skills\paper-write-skill\
-```
-
-Restart Claude. The skill appears in `available_skills` and triggers on academic-writing requests.
-
-### Option B: Install from `.skill` package
-
-A pre-packaged `.skill` file is provided in the parent project directory:
-
-```
-paper-write-skill.skill
-```
-
-Double-click it, or install via:
-
-```bash
-# from a Claude Code session
-/install-skill path/to/paper-write-skill.skill
-```
-
-## Usage
-
-The skill triggers automatically when the user mentions:
-
-- Writing / drafting / polishing / reviewing any paper section (abstract, intro, method, experiments, related work, conclusion, rebuttal)
-- Top venues: CVPR / ECCV / NeurIPS / ICML / ICLR / KDD / ACL / EMNLP / NAACL / AAAI / IJCAI / T-PAMI / IJCV / best paper / oral / highlight
-- 投稿 / camera-ready / 审稿回复
-
-The skill infers the mode from the request, asking only when necessary:
-
-- **Mode A — Write from scratch**: user provides topic + selling points, skill produces a draft
-- **Mode B — Review existing draft**: user pastes a draft, skill produces a diagnostic checklist + rewrites
-
-## Two modes, one methodology
-
-| Mode | Input | Output |
+| 任务 | Skill | Codex 调用示例 |
 |---|---|---|
-| A (Write) | Topic + selling points + 1-2 key numbers | A draft that imitates the structure / grammar / flow of current best papers |
-| B (Review) | Pasted draft (any section) | Diagnostic checklist (structure / grammar / flow / consistency) + concrete rewrite suggestions |
+| 快速理解、精读方法和实验、挖掘研究方向 | [paper-reading-skill](paper-reading-skill/SKILL.md) | `$paper-reading-skill 精读这篇论文，指出实验能支持哪些结论。` |
+| 积累写作模板、起草章节、润色、根据已有意见修订 | [paper-draft-skill](paper-draft-skill/SKILL.md) | `$paper-draft-skill 根据现有实验表修改摘要，标出证据不足的主张。` |
+| 查询 OpenReview 讨论、校准评审、模拟审稿 | [paper-review-skill](paper-review-skill/SKILL.md) | `$paper-review-skill 模拟审稿，按严重度列出问题，先不改稿。` |
 
-In both modes, substantive drafting follows saved reference analysis and ends with sentence-level backtesting. Records are stored in the user's paper project under `writing-records/<section>/`, with a new round for each revision. The final prose is delivered without audit IDs.
+## 安装
 
-Each section uses its own rhetorical structure. Reference sentences and their paper locations are recorded separately from the user's factual evidence. Original sentences are explicitly marked; unknown historical sources are never reconstructed as if they were known.
+从仓库根目录运行以下 PowerShell 命令。按需删减 `$names`，或把目标改为 Claude Code 的 `.claude/skills`。已有同名目录会跳过。
 
-## Customization
-
-Add verified reference sections with paper metadata, version and sentence locations. Use `references/traceability-workflow.md` for analysis and backtest records. Treat `sample-abstracts.md` as unverified teaching material until checked against primary sources; generic templates do not replace section-specific analysis.
-
-## Repackaging
-
-If you edit the skill, repackage the `.skill` file with the skill-creator's `package_skill.py`:
-
-```bash
-cd path/to/skill-creator
-PYTHONUTF8=1 PYTHONIOENCODING=utf-8 PYTHONPATH=. python scripts/package_skill.py \
-  /path/to/paper-write-skill
+```powershell
+$target = Join-Path $HOME '.agents/skills'
+$names = 'paper-reading-skill', 'paper-draft-skill', 'paper-review-skill'
+New-Item -ItemType Directory -Path $target -Force | Out-Null
+foreach ($name in $names) {
+    $destination = Join-Path $target $name
+    if (Test-Path -LiteralPath $destination) {
+        Write-Warning "Already installed: $name"
+        continue
+    }
+    Copy-Item -LiteralPath "skills/paper-write-skill/$name" -Destination $destination -Recurse -ErrorAction Stop
+}
 ```
 
-## License
+也可手动复制选中的子目录，确保安装后直接得到 `~/.agents/skills/<子目录名>/SKILL.md`。公开评审抓取与校准计分脚本需要 Python 3.10+。
 
-MIT (or specify your own before publishing).
+## 旧版迁移
 
-## Contributing
-
-This skill came out of a personal paper-writing workflow and may not generalize to all subfields. If you adapt it for, say, security / systems / theory papers, please:
-
-1. Update the venue list in `SKILL.md` if needed
-2. Add subfield-specific reference abstracts to `references/sample-abstracts.md`
-3. Open a PR
+原写作 Skill `paper-write-skill` 更名为 `paper-draft-skill`，原精读 Skill `paper-reading-analysis` 更名为 `paper-reading-skill`。评审名称不变。以上命令会保留旧版目录。若曾在旧版中添加个人模板或知识库，先备份并迁移自定义内容，再停用旧版，避免重复触发。

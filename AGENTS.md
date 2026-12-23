@@ -9,12 +9,15 @@ sido-agent/
 ├── README.md            全资产索引 + 安装说明
 ├── AGENTS.md            本文件：仓库约定
 ├── skills/<name>/       一个 Skill 一个目录，含 SKILL.md
+├── skills/paper-write-skill/ 论文工具库，含 README.md 和独立子目录
 └── agents/<bundle>/     一个角色组合一个目录：角色正文 + catalog.json + workflows/
 ```
 
 ## Skill 约定
 
-- **一个资产一个目录**：`skills/<name>/SKILL.md`，`name` 必须与目录名一致，小写 kebab-case。
+论文工具库父目录只保留 README.md 和子目录，不放 SKILL.md。成员平铺安装，新增或重命名时同步更新工具库 README 和根索引。
+
+- **一个资产一个目录**：`skills/<name>/SKILL.md`，论文类使用 `skills/paper-write-skill/<name>/SKILL.md`，`name` 必须与目录名一致，小写 kebab-case。
 - **description 是触发开关**：必须写清「做什么 + 什么时候用」，并带上用户真实会说的关键词，否则 Agent 不会触发。
 - **正文写成 Agent 可直接执行的指令**：不留「请复制下面这段提示词」这类面向人的措辞；输入槽位用 `[在这里填写]` 标注。
 - **长素材放 `references/`**，脚本放 `scripts/`，模板放 `assets/`；`SKILL.md` 正文只留流程本身。
@@ -47,6 +50,6 @@ git grep -n -I -E "[A-Za-z]:[/\\\\]Projects|[A-Za-z]:[/\\\\]Users" --all
 
 - 新增资产时照着同目录已有资产的写法来（`skills/*/` 里挑一个结构最接近的），并同步更新根 README 的索引表。
 - 改动后至少确认：
-  1. 每个 `skills/*/SKILL.md` 的 frontmatter 有 `name` 和 `description`，`name` 等于目录名。
+  1. 每个 `skills/**/SKILL.md` 的 frontmatter 有 `name` 和 `description`，`name` 等于目录名。
   2. `SKILL.md` 与 README 里的相对链接都能解析到实际文件。
   3. 索引表和实际目录一致。

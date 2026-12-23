@@ -5,7 +5,7 @@
 #### 我每天在用、自己跑通过的 Agent 资产：Skill + 角色 + 编排
 
 [![License](https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-9-10B981?style=for-the-badge)](#-目录)
+[![Skills](https://img.shields.io/badge/Skills-10-10B981?style=for-the-badge)](#-skills)
 [![AgentSkills](https://img.shields.io/badge/AgentSkills-Standard-8B5CF6?style=for-the-badge)](https://agentskills.io)
 
 ![Claude Code](https://img.shields.io/badge/Claude_Code-Skill-D97706?style=flat-square&logo=anthropic&logoColor=white)
@@ -27,6 +27,7 @@ sido-agent/
 ├── README.md                 全资产索引 + 安装说明
 ├── AGENTS.md                 仓库自身的 agent 约定
 ├── skills/<name>/            一个 Skill 一个目录，含 SKILL.md（可带 references/ scripts/ assets/）
+├── skills/paper-write-skill/ 论文工具库，含 README.md 和三个独立的子 Skill
 └── agents/<bundle>/          一个角色组合一个目录：角色正文 + catalog.json + workflows/
 ```
 
@@ -36,17 +37,20 @@ sido-agent/
 
 | 名字 | 一句话 | 来源 | 讲解 |
 |---|---|---|---|
-| 📄 **paper-reading-analysis（三阶段论文阅读）** | 快速理解 → 深度精读 → 批判性分析与研究方向挖掘 | prompt | [SKILL.md](./skills/paper-reading-analysis/SKILL.md) |
+| 📄 **paper-reading-skill（三阶段论文阅读）** | 快速理解 → 深度精读 → 批判性分析与研究方向挖掘 | prompt | [SKILL.md](./skills/paper-write-skill/paper-reading-skill/SKILL.md) |
 | 🔍 **first-principles-change-review（第一性原理变更评审）** | 澄清 → 根因 → 问题定义检验 → 影响面推演 → 自我否证 → 三版方案 | prompt | [SKILL.md](./skills/first-principles-change-review/SKILL.md) |
 | 🏛️ **repo-architecture-archaeology（仓库架构考古）** | 时间线 → 设计来源判定 → 可移除清单 → 移除路线 | prompt | [SKILL.md](./skills/repo-architecture-archaeology/SKILL.md) |
 | 👋 **repo-onboarding-cost-audit（接手认知成本评估）** | 新人问题清单 → 成本量化 → 四类问题 → 简化排序 | prompt | [SKILL.md](./skills/repo-onboarding-cost-audit/SKILL.md) |
 | ⏱️ **repo-delivery-performance-audit（交付性能分析）** | 周期分布 → 分段拆解 → 归因 → 首选杠杆 | prompt | [SKILL.md](./skills/repo-delivery-performance-audit/SKILL.md) |
 | 🧯 **repo-retro-codification（缺陷复盘与预防沉淀）** | 问题盘点 → 共性根因 → 载体选择 → 落地清单 | prompt | [SKILL.md](./skills/repo-retro-codification/SKILL.md) |
-| ✍️ **paper-write-skill（论文写作）** | 5 步法（找-看-抄-改-修）写 AI / CV / NLP 顶会论文 | skill | [SKILL.md](./skills/paper-write-skill/SKILL.md) |
+| ✍️ **paper-draft-skill（论文写作）** | 按章节检索论文模板，写作与审校时按段落或逐句回测，检查用词、图表和版面 | skill | [SKILL.md](./skills/paper-write-skill/paper-draft-skill/SKILL.md) |
+| 📝 **paper-review-skill（模拟同行评审）** | 检索 OpenReview 公开讨论、还原回复链、盲测校准、模拟审稿和 AC 决策 | skill | [SKILL.md](./skills/paper-write-skill/paper-review-skill/SKILL.md) |
 | 🔎 **access-sido-meet（访问 SIDO MEET）** | 让 Agent 检索 / 引用 [sido-meet.github.io](https://sido-meet.github.io) 的公开内容 | skill | [SKILL.md](./skills/access-sido-meet/SKILL.md) |
 | 🗂️ **organize-knowledge-base（知识库整理）** | 审计 Obsidian / Markdown 库，建立命名、YAML、模板、MOC 与可回滚迁移方案 | skill | [SKILL.md](./skills/organize-knowledge-base/SKILL.md) |
 
-后四条 `repo-` 开头的是同一套**仓库体检**流程的四个阶段，各自独立可用，也可以按 ①→②→③→④ 顺序递进：考古的结论直接喂给接手成本评估，交付瓶颈与复杂度判断再喂给复盘沉淀。
+四条 `repo-` 开头的是同一套**仓库体检**流程的四个阶段，各自独立可用，也可以按 ①→②→③→④ 顺序递进：考古的结论直接喂给接手成本评估，交付瓶颈与复杂度判断再喂给复盘沉淀。
+
+[论文工具库与安装说明](./skills/paper-write-skill/README.md) · 精读、撰写、评审可分别安装，调用时使用表中的子 Skill 名称。
 
 ## 👥 角色与编排
 
@@ -71,7 +75,7 @@ sido-agent/
 帮我安装这个 skill：https://github.com/sido-meet/sido-agent/tree/main/skills/<skill-name>
 ```
 
-把 `<skill-name>` 换成上面目录里的名字，比如 `paper-write-skill`、`paper-reading-analysis`。Agent 会读取该目录的 `SKILL.md`，并放进对应客户端的 skill 目录。
+将 `<skill-name>` 替换为相对路径，例如 `organize-knowledge-base` 或 `paper-write-skill/paper-draft-skill`。安装时只复制含有 `SKILL.md` 的目录，目标目录名使用最后一级名称。
 
 **安装路径表**（Agent 按这个位置放）：
 
@@ -90,8 +94,9 @@ sido-agent/
 
 ```bash
 git clone https://github.com/sido-meet/sido-agent.git
-# 把需要的目录复制到上表的对应位置
-cp -R sido-agent/skills/paper-write-skill ~/.agents/skills/
+# 以论文撰写为例
+mkdir -p ~/.agents/skills
+cp -R sido-agent/skills/paper-write-skill/paper-draft-skill ~/.agents/skills/
 ```
 
 ### Skill：只要提示词文本
@@ -113,7 +118,7 @@ cp -R sido-agent/skills/paper-write-skill ~/.agents/skills/
 
 完整约定见 [AGENTS.md](./AGENTS.md)，要点：
 
-- **一个资产一个目录**：`skills/<name>/SKILL.md`，`name` 必须与目录名一致。
+- **一个资产一个目录**：`skills/<name>/SKILL.md` 或 `skills/paper-write-skill/<name>/SKILL.md`，`name` 必须与目录名一致。
 - **`description` 决定 Agent 会不会触发它**：写清「做什么 + 什么时候用」，并带上用户真实会说的关键词。
 - **长素材放 `references/`**，脚本放 `scripts/`，模板放 `assets/`，`SKILL.md` 正文只留流程本身。
 - **提示词也按 Skill 写**：正文要写成 Agent 可直接执行的指令，不要留「请复制下面这段提示词」这类面向人的措辞。
@@ -125,7 +130,7 @@ cp -R sido-agent/skills/paper-write-skill ~/.agents/skills/
 
 **Skill：**
 
-1. 新建 `skills/<asset-name>/`，小写字母、数字、短横线，以字母开头。
+1. 新建 `skills/<asset-name>/` 或 `skills/paper-write-skill/<asset-name>/`，小写字母、数字、短横线，以字母开头。
 2. 写 `SKILL.md`：frontmatter 至少包含 `name`（等于目录名）和 `description`（做什么 + 什么时候用），正文是 Agent 可直接执行的流程或提示词原文。
 3. 写 `README.md`：用途、什么时候用、怎么用、输出包含什么、设计约束。写法参考同目录下已有 Skill 的 README。
 4. 在本文件的索引表里加一行。
