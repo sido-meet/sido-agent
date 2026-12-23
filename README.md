@@ -5,7 +5,7 @@
 #### 我每天在用、自己跑通过的 Agent 资产：Skill + 角色 + 编排
 
 [![License](https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-10-10B981?style=for-the-badge)](#-skills)
+[![Skills](https://img.shields.io/badge/Skills-11-10B981?style=for-the-badge)](#-skills)
 [![AgentSkills](https://img.shields.io/badge/AgentSkills-Standard-8B5CF6?style=for-the-badge)](https://agentskills.io)
 
 ![Claude Code](https://img.shields.io/badge/Claude_Code-Skill-D97706?style=flat-square&logo=anthropic&logoColor=white)
@@ -27,7 +27,7 @@ sido-agent/
 ├── README.md                 全资产索引 + 安装说明
 ├── AGENTS.md                 仓库自身的 agent 约定
 ├── skills/<name>/            一个 Skill 一个目录，含 SKILL.md（可带 references/ scripts/ assets/）
-├── skills/paper-write-skill/ 论文工具库，含 README.md 和三个独立的子 Skill
+├── skills/paper-write-skill/ 论文工具库，含 README.md 和四个独立的子 Skill
 └── agents/<bundle>/          一个角色组合一个目录：角色正文 + catalog.json + workflows/
 ```
 
@@ -43,6 +43,7 @@ sido-agent/
 | 👋 **repo-onboarding-cost-audit（接手认知成本评估）** | 新人问题清单 → 成本量化 → 四类问题 → 简化排序 | prompt | [SKILL.md](./skills/repo-onboarding-cost-audit/SKILL.md) |
 | ⏱️ **repo-delivery-performance-audit（交付性能分析）** | 周期分布 → 分段拆解 → 归因 → 首选杠杆 | prompt | [SKILL.md](./skills/repo-delivery-performance-audit/SKILL.md) |
 | 🧯 **repo-retro-codification（缺陷复盘与预防沉淀）** | 问题盘点 → 共性根因 → 载体选择 → 落地清单 | prompt | [SKILL.md](./skills/repo-retro-codification/SKILL.md) |
+| 🧭 **paper-storyline-skill（论文叙事与证据规划）** | 提炼研究主线，规划引言与首图，逐条核对主张并安排补充实验 | skill | [SKILL.md](./skills/paper-write-skill/paper-storyline-skill/SKILL.md) |
 | ✍️ **paper-draft-skill（论文写作）** | 按章节检索论文模板，写作与审校时按段落或逐句回测，检查用词、图表和版面 | skill | [SKILL.md](./skills/paper-write-skill/paper-draft-skill/SKILL.md) |
 | 📝 **paper-review-skill（模拟同行评审）** | 检索 OpenReview 公开讨论、还原回复链、盲测校准、模拟审稿和 AC 决策 | skill | [SKILL.md](./skills/paper-write-skill/paper-review-skill/SKILL.md) |
 | 🔎 **access-sido-meet（访问 SIDO MEET）** | 让 Agent 检索 / 引用 [sido-meet.github.io](https://sido-meet.github.io) 的公开内容 | skill | [SKILL.md](./skills/access-sido-meet/SKILL.md) |
@@ -50,7 +51,7 @@ sido-agent/
 
 四条 `repo-` 开头的是同一套**仓库体检**流程的四个阶段，各自独立可用，也可以按 ①→②→③→④ 顺序递进：考古的结论直接喂给接手成本评估，交付瓶颈与复杂度判断再喂给复盘沉淀。
 
-[论文工具库与安装说明](./skills/paper-write-skill/README.md) · 精读、撰写、评审可分别安装，调用时使用表中的子 Skill 名称。
+[论文工具库与安装说明](./skills/paper-write-skill/README.md) · 精读、叙事规划、撰写、评审可分别安装，调用时使用表中的子 Skill 名称。
 
 ## 👥 角色与编排
 

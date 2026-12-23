@@ -5,6 +5,7 @@
 | 任务 | Skill | Codex 调用示例 |
 |---|---|---|
 | 快速理解、精读方法和实验、挖掘研究方向 | [paper-reading-skill](paper-reading-skill/SKILL.md) | `$paper-reading-skill 精读这篇论文，指出实验能支持哪些结论。` |
+| 梳理故事线、设计引言与首图、规划补充实验 | [paper-storyline-skill](paper-storyline-skill/SKILL.md) | `$paper-storyline-skill 根据已有实验梳理主线，指出哪些贡献还缺证据。` |
 | 积累写作模板、起草章节、润色、根据已有意见修订 | [paper-draft-skill](paper-draft-skill/SKILL.md) | `$paper-draft-skill 根据现有实验表修改摘要，标出证据不足的主张。` |
 | 查询 OpenReview 讨论、校准评审、模拟审稿 | [paper-review-skill](paper-review-skill/SKILL.md) | `$paper-review-skill 模拟审稿，按严重度列出问题，先不改稿。` |
 
@@ -14,7 +15,7 @@
 
 ```powershell
 $target = Join-Path $HOME '.agents/skills'
-$names = 'paper-reading-skill', 'paper-draft-skill', 'paper-review-skill'
+$names = 'paper-reading-skill', 'paper-storyline-skill', 'paper-draft-skill', 'paper-review-skill'
 New-Item -ItemType Directory -Path $target -Force | Out-Null
 foreach ($name in $names) {
     $destination = Join-Path $target $name
